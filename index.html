@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بەرنامەی رەمەزان 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, rgba(10, 10, 26, 0.85) 0%, rgba(26, 10, 46, 0.85) 50%, rgba(15, 6, 32, 0.85) 100%),
+                        url('https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: #ecf0f1;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.4) 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container, header, footer, .content, .tabs {
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            background: linear-gradient(to right, #065f46, #047857);
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: #86efac;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #a7f3d0;
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+
+        .search-box input {
+            padding: 12px 20px;
+            border: 2px solid #10b981;
+            background: rgba(16, 185, 129, 0.1);
+            color: #ecf0f1;
+            border-radius: 8px;
+            width: 300px;
+            font-size: 1rem;
+        }
+
+        .search-box input::placeholder {
+            color: #86efac;
+        }
+
+        .search-box button {
+            padding: 12px 30px;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #059669;
+            transform: scale(1.05);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: #065f46;
+            color: #86efac;
+            border: 2px solid #10b981;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: #10b981;
+            color: white;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .content {
+            background: rgba(6, 95, 70, 0.2);
+            border: 2px solid #10b981;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .content h2 {
+            color: #86efac;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .day-box {
+            background: rgba(16, 185, 129, 0.1);
+            border: 2px solid #10b981;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .day-box:hover {
+            background: #10b981;
+            color: #1a1a2e;
+            transform: scale(1.05);
+        }
+
+        .day-num {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #86efac;
+        }
+
+        .day-name {
+            font-size: 0.8rem;
+            color: #a7f3d0;
+            margin-top: 5px;
+        }
+
+        .prayer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .prayer-card {
+            background: rgba(16, 185, 129, 0.1);
+            border: 2px solid #10b981;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .prayer-card:hover {
+            background: rgba(16, 185, 129, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .prayer-name {
+            font-size: 1.2rem;
+            color: #86efac;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .prayer-time {
+            font-size: 2rem;
+            color: #a7f3d0;
+            font-weight: bold;
+        }
+
+        .quran-section {
+            background: rgba(16, 185, 129, 0.1);
+            border: 2px solid #10b981;
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .surah-name {
+            font-size: 1.8rem;
+            color: #86efac;
+            margin-bottom: 20px;
+        }
+
+        .verse {
+            font-size: 1.3rem;
+            color: #a7f3d0;
+            line-height: 2.2;
+            margin: 20px 0;
+            font-family: 'Traditional Arabic', Arial, sans-serif;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .quran-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .quran-buttons button {
+            padding: 10px 20px;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .quran-buttons button:hover {
+            background: #059669;
+        }
+
+        .azkar-list {
+            margin-top: 20px;
+        }
+
+        .azkar-item {
+            background: rgba(16, 185, 129, 0.1);
+            border: 2px solid #10b981;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+
+        .azkar-item:hover {
+            background: rgba(16, 185, 129, 0.3);
+            transform: translateX(-10px);
+        }
+
+        .azkar-text {
+            font-size: 1.1rem;
+            color: #a7f3d0;
+            line-height: 1.8;
+            font-family: 'Traditional Arabic', Arial, sans-serif;
+        }
+
+        .quran-table {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+        }
+
+        .quran-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            display: block;
+        }
+
+        .quran-table thead {
+            display: block;
+        }
+
+        .quran-table tbody {
+            display: block;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .quran-table tr {
+            display: flex;
+        }
+
+        .quran-table th,
+        .quran-table td {
+            flex: 1;
+            padding: 8px 5px;
+            border: 2px solid #10b981;
+            text-align: center;
+            color: #a7f3d0;
+            min-width: 60px;
+            word-wrap: break-word;
+        }
+
+        .quran-table th {
+            background: rgba(16, 185, 129, 0.3);
+            color: #86efac;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+
+        .quran-table tbody tr:hover {
+            background: rgba(16, 185, 129, 0.15);
+        }
+
+        .quran-table tbody tr:nth-child(odd) {
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .quran-table {
+                font-size: 0.75rem;
+            }
+
+            .quran-table th,
+            .quran-table td {
+                padding: 6px 3px;
+                min-width: 50px;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #86efac;
+            margin-top: 40px;
+            border-top: 2px solid #10b981;
+        }
+
+        .location-info {
+            text-align: center;
+            color: #a7f3d0;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .reminder-box {
+            background: rgba(16, 185, 129, 0.2);
+            border: 2px solid #10b981;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .reminder-box h3 {
+            color: #86efac;
+            margin-bottom: 10px;
+        }
+
+        .reminder-box p {
+            color: #a7f3d0;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .search-box input {
+                width: 200px;
+            }
+
+            .calendar-grid {
+                grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+            }
+
+            .prayer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Theme Colors */
+        body.theme-green {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            --primary: #10b981;
+            --secondary: #86efac;
+            --tertiary: #a7f3d0;
+        }
+
+        body.theme-blue {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e40af 100%);
+            --primary: #3b82f6;
+            --secondary: #93c5fd;
+            --tertiary: #bfdbfe;
+        }
+
+        body.theme-purple {
+            background: linear-gradient(135deg, #2d1b4e 0%, #4c1d95 50%, #6d28d9 100%);
+            --primary: #d946ef;
+            --secondary: #f0abfc;
+            --tertiary: #f5d0fe;
+        }
+
+        body.theme-pink {
+            background: linear-gradient(135deg, #500724 0%, #831843 50%, #be185d 100%);
+            --primary: #ec4899;
+            --secondary: #f472b6;
+            --tertiary: #fbcfe8;
+        }
+
+        body.theme-amber {
+            background: linear-gradient(135deg, #542c06 0%, #92400e 50%, #b45309 100%);
+            --primary: #f59e0b;
+            --secondary: #fbbf24;
+            --tertiary: #fed7aa;
+        }
+
+        body.theme-cyan {
+            background: linear-gradient(135deg, #164e63 0%, #0891b2 50%, #06b6d4 100%);
+            --primary: #06b6d4;
+            --secondary: #22d3ee;
+            --tertiary: #a5f3fc;
+        }
+
+        body.theme-rose {
+            background: linear-gradient(135deg, #4c0519 0%, #be184d 50%, #f43f5e 100%);
+            --primary: #f43f5e;
+            --secondary: #fb7185;
+            --tertiary: #fecdd3;
+        }
+
+        body.theme-orange {
+            background: linear-gradient(135deg, #5a2e00 0%, #ea580c 50%, #fb923c 100%);
+            --primary: #f97316;
+            --secondary: #fed7aa;
+            --tertiary: #feddca;
+        }
+
+        /* Dynamic Colors */
+        body.theme-blue header {
+            background: linear-gradient(to right, #1e3a8a, #1e40af);
+        }
+
+        body.theme-blue .tab-btn {
+            border-color: #3b82f6;
+            color: #93c5fd;
+        }
+
+        body.theme-blue .tab-btn.active {
+            background: #3b82f6;
+        }
+
+        body.theme-purple header {
+            background: linear-gradient(to right, #4c1d95, #6d28d9);
+        }
+
+        body.theme-purple .tab-btn {
+            border-color: #d946ef;
+            color: #f0abfc;
+        }
+
+        body.theme-purple .tab-btn.active {
+            background: #d946ef;
+        }
+
+        body.theme-pink header {
+            background: linear-gradient(to right, #831843, #be185d);
+        }
+
+        body.theme-pink .tab-btn {
+            border-color: #ec4899;
+            color: #f472b6;
+        }
+
+        body.theme-pink .tab-btn.active {
+            background: #ec4899;
+        }
+
+        body.theme-amber header {
+            background: linear-gradient(to right, #92400e, #b45309);
+        }
+
+        body.theme-amber .tab-btn {
+            border-color: #f59e0b;
+            color: #fbbf24;
+        }
+
+        body.theme-amber .tab-btn.active {
+            background: #f59e0b;
+        }
+
+        body.theme-cyan header {
+            background: linear-gradient(to right, #0891b2, #06b6d4);
+        }
+
+        body.theme-cyan .tab-btn {
+            border-color: #06b6d4;
+            color: #22d3ee;
+        }
+
+        body.theme-cyan .tab-btn.active {
+            background: #06b6d4;
+        }
+
+        body.theme-rose header {
+            background: linear-gradient(to right, #be184d, #f43f5e);
+        }
+
+        body.theme-rose .tab-btn {
+            border-color: #f43f5e;
+            color: #fb7185;
+        }
+
+        body.theme-rose .tab-btn.active {
+            background: #f43f5e;
+        }
+
+        body.theme-orange header {
+            background: linear-gradient(to right, #ea580c, #fb923c);
+        }
+
+        body.theme-orange .tab-btn {
+            border-color: #f97316;
+            color: #fed7aa;
+        }
+
+        body.theme-orange .tab-btn.active {
+            background: #f97316;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌙 بەرنامەی رەمەزان 2026</h1>
+        <p>رۆژوو و بەرەکەت</p>
+          <p>  دروست کراوە لەلایەن دڤلۆپەر : Erevan Akbar</p>
+    </header>
+
+    <div class="container">
+    <!-- لینکەکان -->
+            <div style="background: rgba(16, 185, 129, 0.1); border: 2px solid #10b981; padding: 20px; border-radius: 8px;">
+                <h3 style="color: #86efac; margin-bottom: 15px;">🌐 لینکەکانی سەرچاوە</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <a href="https://drive.google.com/file/d/1kGXw5T6Rten8aSWJAsswZ5CyXro0St-e/view?usp=drivesdk" target="_blank" style="background: rgba(16, 185, 129, 0.2); border: 2px solid #10b981; padding: 15px; border-radius: 8px; text-decoration: none; color: #86efac; text-align: center; font-weight: bold; transition: all 0.3s;">
+                        📖 کتێبی قورئان<br><span style="font-size: 0.8rem; color: #a7f3d0;">قورئان بە تەجوید</span>
+                    </a>
+                    <a href="https://www.qurancomplex.gov.sa" target="_blank" style="background: rgba(16, 185, 129, 0.2); border: 2px solid #10b981; padding: 15px; border-radius: 8px; text-decoration: none; color: #86efac; text-align: center; font-weight: bold; transition: all 0.3s;">
+                        📚 مجمع قرآن<br><span style="font-size: 0.8rem; color: #a7f3d0;">سعودی رسمی</span>
+                    </a>
+                    <a href="https://drive.google.com/file/d/1ZC4NJPxtw1DsrOjqB0ZxDowFvPES-P7O/view?usp=drive_link" target="_blank" style="background: rgba(16, 185, 129, 0.2); border: 2px solid #10b981; padding: 15px; border-radius: 8px; text-decoration: none; color: #86efac; text-align: center; font-weight: bold; transition: all 0.3s;">
+                        🕐 تەفسیر<br><span style="font-size: 0.8rem; color: #a7f3d0;">تەفسیری رامان </span>
+                    </a>
+                    <a href="https://drive.google.com/drive/folders/1-2msTqv3YLtt27jBhdrihOiphmPMlNYm?usp=drive_link" target="_blank" style="background: rgba(16, 185, 129, 0.2); border: 2px solid #10b981; padding: 15px; border-radius: 8px; text-decoration: none; color: #86efac; text-align: center; font-weight: bold; transition: all 0.3s;">
+                        🌍 کتیبی pdfبۆ دابەزاندن<br><span style="font-size: 0.8rem; color: #a7f3d0;"> جۆرەها کتێبی ئاینی</span>
+                    </a>
+                </div>
+            </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('calendar')">📅ڕۆژمێر</button>
+          
+            <button class="tab-btn" onclick="showTab('resources')">📚 قورئان&خشتەی خەتم</button>
+            <button class="tab-btn" onclick="showTab('azkar')">🤲 زیکرەکان</button>
+            <button class="tab-btn theme-btn" onclick="toggleTheme()">🎨 رەنگ گۆرین</button>
+        </div>
+
+        <!-- ڕوژنامە -->
+        <div id="calendar" class="content active">
+            <h2>📅 ڕوژنامەی رەمەزان</h2>
+            <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+
+        <!-- وقتی پاراو -->
+        <div id="prayer" class="content">
+            <h2>🕌 وقتی پاراو</h2>
+            <div class="prayer-grid" id="prayerGrid"></div>
+            <div class="reminder-box">
+                <h3>🔔 یادداری بانگی</h3>
+                <p>✓ سەحور: <span id="suhurTime">04:30</span>دا</p>
+                <p>✓ ئێفتوار: <span id="iftarTime">18:20</span>دا</p>
+            </div>
+        </div>
+
+        <!-- سەرچاوە -->
+        <div id="resources" class="content">
+            <h2>📚 سەرچاوەی قورئان و رەمەزان</h2>
+            
+            <!-- خەتمی قورئان -->
+            <div style="background: rgba(16, 185, 129, 0.1); border: 2px solid #10b981; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                <h3 style="color: #86efac; margin-bottom: 15px;">📖 جەدوەلی خەتمی قورئان (604 لاپەرە)</h3>
+                <p style="color: #a7f3d0; text-align: center; font-weight: bold; margin-bottom: 15px;">
+                    قورئانی پاک: <span style="color: #86efac; font-size: 1.1rem;">30 ڕۆژ - هەر ڕۆژ ~20 لاپەرە</span>
+                </p>
+                <div style="overflow-x: auto;">
+                    <table class="quran-table">
+                        <thead>
+                            <tr style="background: rgba(16, 185, 129, 0.3); font-weight: bold;">
+                                <th style="padding: 12px; border: 2px solid #10b981;">ڕۆژ / تاریخ</th>
+                                <th style="padding: 12px; border: 2px solid #10b981;">🌙 سبح</th>
+                                <th style="padding: 12px; border: 2px solid #10b981;">☀️ دوپان</th>
+                                <th style="padding: 12px; border: 2px solid #10b981;">🌆 شێوە</th>
+                            </tr>
+                        </thead>
+                        <tbody id="quranTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+            <!-- بڕتیپ PDF -->
+            <div style="background: rgba(16, 185, 129, 0.1); border: 2px solid #10b981; padding: 20px; border-radius: 8px; margin-top: 20px;">
+                <h3 style="color: #86efac; margin-bottom: 15px;">📥 داگریتن</h3>
+                     <div style="background: rgba(16, 185, 129, 0.1); border: 2px solid #10b981; padding: 20px; border-radius: 8px;">
+                <h3 style="color: #86efac; margin-bottom: 15px;">🌐 لینکی پەیوەندی </h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <a href="http://t.me/arevan_233" target="_blank" style="background: rgba(16, 185, 129, 0.2); border: 2px solid #10b981; padding: 15px; border-radius: 8px; text-decoration: none; color: #86efac; text-align: center; font-weight: bold; transition: all 0.3s;">
+                        📖EREVAN<br><span style="font-size: 0.8rem; color: #a7f3d0;"> پەیوەندی</span>
+                    </a>
+                  
+                </div>
+            </div>
+                <p style="color: #a7f3d0; margin-bottom: 15px;">
+                    ✅ <strong>جەدوەلی خەتمی قورئان</strong> - پڕنت بکە یا PNG وینە بگرە<br>
+                    ✅ <strong> تێبینی کتێبی قورئان بە تەجوید قورسە بۆیە دەتوانیت سێ خالەکە داگریتو دواتر داونلۆدی بکەیتە ناو مۆبایلەکەت بۆ ئەوەی سودی لێ وەربگریت</strong> <br>
+                    ✅ <strong> بۆ هەر رەخنەیەک دەتوانن لە ڕیگەی تلگرامی من  پێشنیارم بۆ بکەن بۆ باشتر کردن</strong> 
+                </p>
+            </div>
+        </div>
+
+        <div id="azkar" class="content">
+            <h2>🤲 زیکرەکانی رەمەزان</h2>
+            <div class="azkar-list" id="azkarList"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>رەمەزان پیرۆز - دلخۆش بە ❤️</p>
+        <p style="font-size: 0.9rem; margin-top: 10px;">اللَّهُمَّ تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ العَلِيمُ</p>
+    </footer>
+
+    <script>
+        // بیانکاری
+        const locations = {
+            'Baghdad': { lat: 33.3128, lng: 44.3615 },
+            'Erbil': { lat: 36.1914, lng: 44.0101 },
+            'Duhok': { lat: 36.8706, lng: 42.9856 },
+            'Sulaymaniyah': { lat: 35.5355, lng: 45.4410 },
+            'Damascus': { lat: 33.5138, lng: 36.2765 },
+            'Aleppo': { lat: 36.2021, lng: 37.1343 }
+        };
+
+        let currentLocation = locations['Baghdad'];
+        let surahIndex = 0;
+
+        const surahs = [
+            {
+                name: 'سورەی بەقەرە - آیەتی 183',
+                verse: 'يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ'
+            }
+        ];
+
+        const themes = ['theme-green', 'theme-blue', 'theme-purple', 'theme-pink', 'theme-amber', 'theme-cyan', 'theme-rose', 'theme-orange'];
+        let currentTheme = 0;
+
+        const azkar = [
+            'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',
+            'لَا إِلَهَ إِلَّا اللَّهُ',
+            'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا',
+            'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً',
+            'سَبْحَانَ رَبِّيَ الْعَظِيمِ',
+            'اللَّهُمَّ أَنتَ رَبِّي لَا إِلَهَ إِلَّا أَنتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ',
+            'اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ دِقَّهُ وَجِلَّهُ وَأَوَّلَهُ وَآخِرَهُ',
+            'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ عَدَدَ خَلْقِهِ وَرِضَا نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ',
+            'يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَىٰ دِينِكَ'
+            
+        ];
+
+        const prayerTimes = {
+            suhur: '04:15',
+            fajr: '04:45',
+            dhuhr: '12:28',
+            asr: '15:48',
+            maghrib: '18:10',
+            isha: '19:25'
+        };
+
+        // کاتی نویژە بۆ 2026 - Baghdad
+        // تاریخ: 18 فیبروار 2026
+        // زانیاری: https://www.aladhan.com/prayer-times
+
+        // خەتمی قورئان دروست بکە (604 لاپەرە)
+        function createQuranTable() {
+            const tbody = document.getElementById('quranTableBody');
+            tbody.innerHTML = '';
+            
+            const days = ['یەکشەممە', 'دووشەممە', 'سێشەممە', 'چوارشەممە', 'پێنجشەممە', 'هەینی', 'شەممە'];
+            const monthsKurdish = ['کانونی دوو', 'شوبات', 'ئادار', 'نیسان', 'ئایار', 'حوزەیران', 'تەمموز', 'ئاب', 'ئەیلول', 'تشرینی یەکەم', 'تشرینی دووەم', 'کانونی یەکەم'];
+            const ramadanStart = new Date(2026, 1, 18);
+            
+            let pageStart = 1;
+            
+            for (let i = 0; i < 30; i++) {
+                const date = new Date(ramadanStart);
+                date.setDate(date.getDate() + i);
+                const dayName = days[date.getDay()];
+                const monthKurdish = monthsKurdish[date.getMonth()];
+                const dayOfMonth = date.getDate();
+                
+                // ڕۆژی ئاخیر = 604 - (29 × 20) = 604 - 580 = 24 لاپەرە
+                let pagesForDay = 20;
+                let suhurPages = 7;
+                let dhuhrPages = 7;
+                let ishaPages = 6;
+                
+                if (i === 29) {  // ڕۆژی ئاخیر
+                    pagesForDay = 24;
+                    suhurPages = 8;
+                    dhuhrPages = 8;
+                    ishaPages = 8;
+                }
+                
+                const pageEnd = pageStart + pagesForDay - 1;
+                const suhurEnd = pageStart + suhurPages - 1;
+                const dhuhrEnd = pageStart + suhurPages + dhuhrPages - 1;
+                const ishaEnd = pageEnd;
+                
+                // لەژیر یەکدا - یەک لیست لە ڕۆژ
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td style="font-weight: bold; color: #86efac; background: rgba(16, 185, 129, 0.2);">
+                        ڕۆژی ${i + 1}<br>
+                        ${dayName}<br>
+                        ${dayOfMonth}/${date.getMonth() + 1}
+                    </td>
+                    <td style="background: rgba(16, 185, 129, 0.05);">
+                        <div style="font-weight: bold; color: #86efac; margin-bottom: 8px;">🌙 سبح</div>
+                        <div>لاپەرە ${pageStart}-${suhurEnd}</div>
+                    </td>
+                    <td style="background: rgba(16, 185, 129, 0.05);">
+                        <div style="font-weight: bold; color: #86efac; margin-bottom: 8px;">☀️ دوپان</div>
+                        <div>لاپەرە ${pageStart + suhurPages}-${dhuhrEnd}</div>
+                    </td>
+                    <td style="background: rgba(16, 185, 129, 0.05);">
+                        <div style="font-weight: bold; color: #86efac; margin-bottom: 8px;">🌆 شێوە</div>
+                        <div>لاپەرە ${dhuhrEnd + 1}-${ishaEnd}</div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+                
+                pageStart = pageEnd + 1;
+            }
+        }
+
+        // ڕوژنامە دروست بکە
+        function createCalendar() {
+            const calendarGrid = document.getElementById('calendarGrid');
+            calendarGrid.innerHTML = '';
+            
+            const days = ['یەکشەممە', 'دووشەممە', 'سێشەممە', 'چوارشەممە', 'پێنجشەممە', 'هەینی', 'شەممە'];
+            const monthsKurdish = ['کانونی دوو', 'شوبات', 'ئادار', 'نیسان', 'ئایار', 'حوزەیران', 'تەمموز', 'ئاب', 'ئەیلول', 'تشرینی یەکەم', 'تشرینی دووەم', 'کانونی یەکەم'];
+            const monthsEnglish = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            const ramadanStart = new Date(2026, 1, 18); // ١٨ فیبروار ٢٠٢٦
+            
+            for (let i = 0; i < 30; i++) {
+                const date = new Date(ramadanStart);
+                date.setDate(date.getDate() + i);
+                const dayName = days[date.getDay()];
+                const monthKurdish = monthsKurdish[date.getMonth()];
+                const monthEnglish = monthsEnglish[date.getMonth()];
+                const monthNumber = date.getMonth() + 1; // مانگی ژمارەیی (1-12)
+                const dayOfMonth = date.getDate();
+                const year = date.getFullYear();
+                
+                const dayBox = document.createElement('div');
+                dayBox.className = 'day-box';
+                dayBox.innerHTML = `
+                    <div class="day-num">${i + 1}</div>
+                    <div class="day-name">${dayName}</div>
+                    <div style="font-size: 0.65rem; color: #86efac; margin-top: 5px; line-height: 1.3;">
+                        <div>${dayOfMonth}/${monthNumber}/${year}</div>
+                        <div>${dayOfMonth} ${monthKurdish}</div>
+                        <div style="color: #a7f3d0; font-size: 0.6rem;">${monthEnglish} ${dayOfMonth}, ${year}</div>
+                    </div>
+                `;
+                
+                calendarGrid.appendChild(dayBox);
+            }
+        }
+
+        // کاتەکە بۆ 12 سەعات گۆڕین
+        function convertTo12Hour(time24) {
+            const [hours, minutes] = time24.split(':');
+            let hours12 = parseInt(hours);
+            const ampm = hours12 >= 12 ? 'PM' : 'AM';
+            
+            if (hours12 > 12) {
+                hours12 -= 12;
+            } else if (hours12 === 0) {
+                hours12 = 12;
+            }
+            
+            return `${hours12}:${minutes} ${ampm}`;
+        }
+
+        // وقتی پاراو دروست بکە
+        function createPrayerTimes() {
+            const prayerGrid = document.getElementById('prayerGrid');
+            prayerGrid.innerHTML = '';
+            
+            const prayers = [
+                { name: 'سەحور', time: prayerTimes.suhur, emoji: '🌙' },
+                { name: 'فجر', time: prayerTimes.fajr, emoji: '🌙' },
+                { name: 'دوپان', time: prayerTimes.dhuhr, emoji: '☀️' },
+                { name: 'عەصر', time: prayerTimes.asr, emoji: '🌤️' },
+                { name: 'ئێفتوار', time: prayerTimes.maghrib, emoji: '🌆' },
+                { name: 'شێوە', time: prayerTimes.isha, emoji: '🌃' }
+            ];
+            
+            prayers.forEach(prayer => {
+                const card = document.createElement('div');
+                card.className = 'prayer-card';
+                const time12 = convertTo12Hour(prayer.time);
+                card.innerHTML = `
+                    <div style="font-size: 2rem; margin-bottom: 10px;">${prayer.emoji}</div>
+                    <div class="prayer-name">${prayer.name}</div>
+                    <div class="prayer-time">${time12}</div>
+                `;
+                prayerGrid.appendChild(card);
+            });
+
+            document.getElementById('suhurTime').textContent = convertTo12Hour(prayerTimes.suhur);
+            document.getElementById('iftarTime').textContent = convertTo12Hour(prayerTimes.maghrib);
+        }
+
+        // زیکرەکان دروست بکە
+        function createAzkar() {
+            const azkarList = document.getElementById('azkarList');
+            azkarList.innerHTML = '';
+            
+            azkar.forEach(zikr => {
+                const item = document.createElement('div');
+                item.className = 'azkar-item';
+                item.innerHTML = `
+                    <div style="font-size: 1.5rem; margin-bottom: 10px;">💚</div>
+                    <div class="azkar-text">${zikr}</div>
+                `;
+                azkarList.appendChild(item);
+            });
+        }
+
+        // تاب گۆڕینی
+        function showTab(tabName) {
+            const contents = document.querySelectorAll('.content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+     
+
+        // رەنگ گۆڕین
+        function toggleTheme() {
+            // هەموو themes لاببدە
+            document.body.classList.remove(...themes);
+            
+            // دواتری theme زیاد بکە
+            currentTheme = (currentTheme + 1) % themes.length;
+            document.body.classList.add(themes[currentTheme]);
+            
+            // theme پاشافروم بکە
+            localStorage.setItem('ramadanTheme', themes[currentTheme]);
+        }
+
+        // سەرەتا
+        window.onload = function() {
+            createCalendar();
+            createPrayerTimes();
+            createAzkar();
+            createQuranTable();
+            
+            // پاشافروم شدە theme بگرە
+            const savedTheme = localStorage.getItem('ramadanTheme') || 'theme-green';
+            currentTheme = themes.indexOf(savedTheme);
+            document.body.classList.add(savedTheme);
+        };
+    </script>
+</body>
+</html>
